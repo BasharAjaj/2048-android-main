@@ -1,0 +1,166 @@
+:root {
+    /* Theme Colors */
+    --bg-color: #3d3d5c;          /* Indigo Board */
+    --tile-empty: rgba(255, 255, 255, 0.08);
+    --text-dark: #ffffff;
+    --text-light: #ffffff;
+    --body-bg: #1a1a2e;          /* Midnight Navy Background */
+
+    /* Layout Variables */
+    --grid-size: 4;
+    --board-size: min(88vw, 52vh, 400px);
+    --grid-gap: calc(var(--board-size) * 0.03);
+    --tile-size: calc((var(--board-size) - (var(--grid-gap) * (var(--grid-size) + 1))) / var(--grid-size));
+    --border-radius: 6px;
+    --font-main: 'Clear Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+body {
+    background-color: var(--body-bg);
+    color: var(--text-dark);
+    font-family: var(--font-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100dvh;
+    margin: 0;
+    overflow: hidden;
+    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom) 0;
+}
+
+/* NAVIGATION */
+.top-nav {
+    width: 100%;
+    max-width: var(--board-size);
+    padding-top: 8px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.material-back-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-dark);
+    border-radius: 50%;
+    margin-left: -12px;
+}
+.material-back-button:active { background-color: rgba(255, 255, 255, 0.1); }
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* HEADER & SCORE BOXES */
+.header { width: var(--board-size); display: flex; justify-content: space-between; align-items: center; margin-bottom: 2vh; }
+.header h1 { font-size: calc(var(--board-size) * 0.18); line-height: 0.8; margin: 0; font-weight: 700; }
+.subtitle { font-size: calc(var(--board-size) * 0.035); font-weight: 800; letter-spacing: 0.2em; color: #78e08f; margin-top: 0.5vh; text-align: center; }
+
+.score-container { display: flex; gap: calc(var(--board-size) * 0.02); }
+
+.score-box {
+    background: #2d2d44;
+    border: 1px solid #4b4b75;
+    color: white;
+    border-radius: 4px;
+    text-align: center;
+    padding: calc(var(--board-size) * 0.015) calc(var(--board-size) * 0.03);
+    min-width: calc(var(--board-size) * 0.19);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.score-label {
+    font-size: calc(var(--board-size) * 0.025);
+    text-transform: uppercase;
+    font-weight: bold;
+    display: block;
+    color: #a29bfe;
+    margin-bottom: 2px;
+}
+.score-value { font-size: calc(var(--board-size) * 0.05); font-weight: bold; }
+
+/* MAIN CONTROLS */
+.controls { width: var(--board-size); display: flex; gap: var(--grid-gap); margin-bottom: 2vh; }
+.game-btn { flex: 1; border: none; border-radius: 3px; color: var(--text-light); padding: calc(var(--board-size) * 0.035) 0; font-weight: bold; cursor: pointer; font-size: calc(var(--board-size) * 0.045); font-family: inherit; }
+.game-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.controls .game-btn:first-child { background: #0fbcf9; } /* Sky Blue */
+.controls .game-btn:last-child { background: #576574; }  /* Slate Gray */
+
+/* GAME BOARD */
+#game-container { position: relative; width: var(--board-size); height: var(--board-size); background: var(--bg-color); border-radius: var(--border-radius); padding: var(--grid-gap); }
+.grid-background { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--grid-gap); width: 100%; height: 100%; }
+.grid-cell { background: var(--tile-empty); border-radius: 3px; }
+#tile-container { position: absolute; top: var(--grid-gap); left: var(--grid-gap); pointer-events: none; }
+
+/* TILES */
+.tile { position: absolute; width: var(--tile-size); height: var(--tile-size); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: calc(var(--tile-size) * 0.45); transition: transform 100ms ease-in-out; z-index: 10; will-change: transform; }
+
+.tile-2 { background: #4b4b75; color: rgba(255, 255, 255, 0.9); }
+.tile-4 { background: #5f5f91; color: rgba(255, 255, 255, 0.9); }
+.tile-8 { background: #ff9f80; color: #1a1a2e; }
+.tile-16 { background: #ff7675; color: white; }
+.tile-32 { background: #fd79a8; color: white; }
+.tile-64 { background: #e84393; color: white; }
+.tile-128, .tile-256, .tile-512 { color: white; background: #f9ca24; font-size: calc(var(--tile-size) * 0.4); }
+.tile-1024, .tile-2048 { color: white; background: #00d2d3; font-size: calc(var(--tile-size) * 0.32); }
+.tile-super { background: #a29bfe; color: var(--text-light); font-size: calc(var(--tile-size) * 0.28); }
+
+/* ANIMATIONS */
+.tile.new { animation: appear 180ms ease-out; }
+.tile.merged { z-index: 20; animation: merge 180ms ease-in-out; }
+@keyframes appear { 0% { opacity: 0; transform: var(--curr-pos) scale(0); } 100% { opacity: 1; transform: var(--curr-pos) scale(1); } }
+@keyframes merge { 0% { transform: var(--curr-pos) scale(1); } 50% { transform: var(--curr-pos) scale(1.15); } 100% { transform: var(--curr-pos) scale(1); } }
+
+/* FOOTER */
+.footer { width: 100%; text-align: center; font-size: calc(var(--board-size) * 0.03); font-weight: bold; color: #576574; padding: 2vh 0; }
+
+/* OVERLAY WITH REDUCED OPACITY */
+#overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Changed from 0.96 to 0.75 opacity */
+    background: rgba(26, 26, 46, 0.75);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    border-radius: var(--border-radius);
+    backdrop-filter: blur(4px);
+}
+
+#overlay h1 { font-size: calc(var(--board-size) * 0.12); margin-bottom: 2vh; color: white; }
+.overlay-buttons { display: flex; gap: 12px; }
+
+/* Overlay Buttons */
+#overlay .game-btn {
+    flex: none;
+    padding: 12px 24px;
+    background: #ff7675; /* Soft Rose Red */
+    min-width: 120px;
+}
+
+#keep-going {
+    background: #2ecc71 !important; /* Emerald Green */
+}

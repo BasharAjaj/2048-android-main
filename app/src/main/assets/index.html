@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>2048 Challenge</title>
+    <link rel="stylesheet" href="./main.css">
+</head>
+<body>
+
+<div class="top-nav">
+    <button class="material-back-button" onclick="exitGame()">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/>
+        </svg>
+    </button>
+</div>
+
+<div class="main-content">
+    <div class="header">
+        <div class="title-container">
+            <h1>2048</h1>
+            <div class="subtitle">CHALLENGE</div>
+        </div>
+        <div class="score-container">
+            <div class="score-box">
+                <span class="score-label">Score</span>
+                <div id="score" class="score-value">0</div>
+            </div>
+            <div class="score-box">
+                <span class="score-label">Best</span>
+                <div id="best" class="score-value">0</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="game-btn" onclick="game.reset()">New Game</button>
+        <button id="undo-btn" class="game-btn" onclick="game.undo()" disabled>Undo</button>
+    </div>
+
+    <div id="game-container">
+        <div class="grid-background" id="grid-bg"></div>
+        <div id="tile-container"></div>
+        <div id="overlay">
+            <h1 id="status-msg">You Win!</h1>
+            <div class="overlay-buttons">
+                <button class="game-btn" onclick="game.reset()">Start Over</button>
+                <button id="keep-going" class="game-btn" onclick="game.keepGoing()">Keep Going</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">Number Merge - 2048 Challenge</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
